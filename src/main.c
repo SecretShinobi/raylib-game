@@ -20,14 +20,15 @@
 #include "camera.h"
 #include "player.h"
 // Defines and Macros
-#define CROUCH_HEIGHT    0.0f
-#define STAND_HEIGHT     1.0f
-#define BOTTOM_HEIGHT    0.5f
+// TODO: Transfer to camera.c after completing refactor
+
 // Shared Variables Definition (global)
 Body player = { 0 };
 Camera camera = { 0 };
 
-// Global Variables Definition
+// Global Variables Definition (local to this module)
+static Vector2 sensitivity = { 0.001f, 0.001f };
+static Vector2 lookRotation = { 0 };
 
 // Module Functions Declaration
 static void DrawLevel(void);
@@ -46,9 +47,7 @@ int main(void)
     // Initialize camera variables
     // NOTE: UpdateCameraFPS() takes care of the rest
     // TODO: Add (BOTTOM_HEIGHT + headLerp) to player.position.y for camera position
-    camera.fovy = 60.0f;
-    camera.position = GetBodyPosition();
-    camera.position.y += (BOTTOM_HEIGHT + headLerp);
+    InitializeCamera(&camera);
     UpdateCameraFPS(&camera, lookRotation); // Update camera parameters
 
     DisableCursor();        // Limit cursor to relative movement inside the window
@@ -61,7 +60,7 @@ int main(void)
     {
         // Update
         //----------------------------------------------------------------------------------
-
+        // TODO: Replace with module that handles input
         Vector2 mouseDelta = GetMouseDelta();
         lookRotation.x -= mouseDelta.x*sensitivity.x;
         lookRotation.y += mouseDelta.y*sensitivity.y;
@@ -71,25 +70,6 @@ int main(void)
         bool crouching = IsKeyDown(KEY_LEFT_CONTROL);
         UpdateBody(&player, lookRotation.x, sideway, forward, IsKeyPressed(KEY_SPACE), crouching);
 
-        float delta = GetFrameTime();
-        headLerp = Lerp(headLerp, (crouching ? CROUCH_HEIGHT : STAND_HEIGHT), 20.0f*delta);
-        camera.position = GetBodyPosition();
-        camera.position.y += (BOTTOM_HEIGHT + headLerp);
-
-        if (player.isGrounded && ((forward != 0) || (sideway != 0)))
-        {
-            headTimer += delta*3.0f;
-            walkLerp = Lerp(walkLerp, 1.0f, 10.0f*delta);
-            camera.fovy = Lerp(camera.fovy, 55.0f, 5.0f*delta);
-        }
-        else
-        {
-            walkLerp = Lerp(walkLerp, 0.0f, 10.0f*delta);
-            camera.fovy = Lerp(camera.fovy, 60.0f, 5.0f*delta);
-        }
-
-        lean.x = Lerp(lean.x, sideway*0.02f, 10.0f*delta);
-        lean.y = Lerp(lean.y, forward*0.015f, 10.0f*delta);
 
         UpdateCameraFPS(&camera, lookRotation);
         //----------------------------------------------------------------------------------

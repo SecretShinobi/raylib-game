@@ -2,10 +2,7 @@
 #include "raymath.h"
 #include "player.h"
 
-
-//----------------------------------------------------------------------------------
 // Defines and Macros
-//----------------------------------------------------------------------------------
 // Movement constants
 #define GRAVITY         32.0f
 #define MAX_SPEED       20.0f
@@ -23,11 +20,7 @@
 
 #define NORMALIZE_INPUT  0
 
-//----------------------------------------------------------------------------------
 // Player Functions Definition
-//----------------------------------------------------------------------------------
-
-// Update body considering current world state
 void UpdateBody(Body *body, float rot, char side, char forward, 
                 bool jumpPressed, bool crouchHold)
 {
