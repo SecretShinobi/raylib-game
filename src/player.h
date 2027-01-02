@@ -1,6 +1,7 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
+#include "raylib.h"
 // Types and Structures Definition
 typedef struct
 {
@@ -11,11 +12,9 @@ typedef struct
 } Body;
 
 // Global Variables Declaration (shared)
-extern Body player;
 
 // Module Functions Declaration
 void UpdateBody(Body *body, float rot, char side, char forward,
                 bool jumpPressed, bool crouchHold);
-Vector3 GetBodyPosition();
 
 #endif

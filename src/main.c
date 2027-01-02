@@ -1,33 +1,15 @@
-/*******************************************************************************************
-*
-*   raylib [core] example - 3d camera fps
-*
-*   Example complexity rating: [★★★☆] 3/4
-*
-*   Example originally created with raylib 5.5, last time updated with raylib 5.5
-*
-*   Example contributed by Agnis Aldiņš (@nezvers) and reviewed by Ramon Santamaria (@raysan5)
-*
-*   Example licensed under an unmodified zlib/libpng license, which is an OSI-certified,
-*   BSD-like license that allows static linking with closed source software
-*
-*
-*   Copyright (c) 2025 Agnis Aldiņš (@nezvers)
-********************************************************************************************/
-
 #include "raylib.h"
 #include "raymath.h"
 #include "camera.h"
 #include "player.h"
 // Defines and Macros
-// TODO: Transfer to camera.c after completing refactor
 
 // Shared Variables Definition (global)
-Body player = { 0 };
-Camera camera = { 0 };
+Camera3D camera = { 0 };
 
 // Global Variables Definition (local to this module)
-static Vector2 sensitivity = { 0.001f, 0.001f };
+static Body player = { 0 };
+static Vector2 sensitivity = { 0.003f, 0.003f };
 static Vector2 lookRotation = { 0 };
 
 // Module Functions Declaration
@@ -45,10 +27,7 @@ int main(void)
     InitWindow(screenWidth, screenHeight, "raylib [core] example - 3d camera fps");
 
     // Initialize camera variables
-    // NOTE: UpdateCameraFPS() takes care of the rest
-    // TODO: Add (BOTTOM_HEIGHT + headLerp) to player.position.y for camera position
-    InitializeCamera(&camera);
-    UpdateCameraFPS(&camera, lookRotation); // Update camera parameters
+    InitializeCamera(&camera, &player);
 
     DisableCursor();        // Limit cursor to relative movement inside the window
 
@@ -70,8 +49,7 @@ int main(void)
         bool crouching = IsKeyDown(KEY_LEFT_CONTROL);
         UpdateBody(&player, lookRotation.x, sideway, forward, IsKeyPressed(KEY_SPACE), crouching);
 
-
-        UpdateCameraFPS(&camera, lookRotation);
+        UpdateCameraFPS(&camera, &player, &lookRotation);
         //----------------------------------------------------------------------------------
 
         // Draw
