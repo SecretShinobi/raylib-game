@@ -90,3 +90,12 @@ void UpdateBody(Body *body, float rot, char side, char forward,
         body->isGrounded = true; // Enable jumping
     }
 }
+
+Vector3 GetBodyPosition()
+{
+  return (Vector3) {
+    player.position.x,
+    player.position.y,
+    player.position.z,
+  };
+}

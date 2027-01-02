@@ -1,15 +1,8 @@
-/*
-*
-* Player Character Controller
-*/
 #ifndef PLAYER_H
 #define PLAYER_H
 
-//----------------------------------------------------------------------------------
 // Types and Structures Definition
-//----------------------------------------------------------------------------------
-// Body structure
-typedef struct 
+typedef struct
 {
     Vector3 position;
     Vector3 velocity;
@@ -17,7 +10,12 @@ typedef struct
     bool isGrounded;
 } Body;
 
+// Global Variables Declaration (shared)
+extern Body player;
+
+// Module Functions Declaration
 void UpdateBody(Body *body, float rot, char side, char forward,
                 bool jumpPressed, bool crouchHold);
+Vector3 GetBodyPosition();
 
 #endif
